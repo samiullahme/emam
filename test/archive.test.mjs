@@ -59,3 +59,32 @@ test('published special Q&A gives a reviewed answer and real timestamp with expl
  assert.ok(a.hits[0].refs.some(r=>auditBadge(r)==='Matching text'));
  assert.equal(answer(data,'court ruling dishonest claim').type,'reviewed');
 });
+
+test('original question with two clauses uses the correct evidence for each answer',()=>{
+ const a=answer(data,'What does Mirza say about lying to a judge, and who made God?');
+ assert.equal(a.type,'custom');
+ assert.equal(a.parts.length,2);
+ assert.match(a.parts[0].text,/misleading a judge/);
+ assert.match(a.parts[1].text,/uncreated/);
+ assert.deepEqual(a.hits.map(h=>h.start),[1403,3400]);
+});
+test('original question can request a checked source, including an explicit subject',()=>{
+ const a=answer(data,'Does faith make you act honestly if no one is watching, and which Quran verse does he use about divorce?');
+ assert.match(a.parts[0].text,/accountable/);
+ assert.match(a.parts[1].text,/Quran 2:231/);
+ const b=answer(data,'Which Quran verse does he cite about divorce?');
+ assert.match(b.text,/Quran 2:229/);
+});
+test('one unsupported question does not contaminate the other answer',()=>{
+ const a=answer(data,'Who made God, and what is the capital of Argentina?');
+ assert.equal(a.type,'custom');
+ assert.equal(a.parts[0].type,'reviewed');
+ assert.equal(a.parts[1].type,'none');
+ assert.equal(a.hits.length,1);
+ assert.equal(answer(data,'How many planets orbit the sun according to Allah?').type,'none');
+});
+test('free-form duration question returns metadata with the full video link',()=>{
+ const a=answer(data,'How long is session 262?');
+ assert.equal(a.type,'metadata'); assert.match(a.text,/1:53:33/);
+ assert.equal(yt(a.hits[0].video.id,a.hits[0].start),'https://www.youtube.com/watch?v=LkH19xH87ZA');
+});

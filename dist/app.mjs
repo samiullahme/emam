@@ -19,18 +19,26 @@ function renderVideos(){
   $('#videos').append(c);const opt=el('option',v.title);opt.value=v.id;$('#video-select').append(opt);
  }
 }
-const labels={none:'No answer found',chapter:'Chapter match only',reviewed:'Reviewed answer',excerpt:'Transcript excerpt',generated:'AI summary of transcripts'};
-function render(result){
+const labels={none:'No answer found',chapter:'Chapter match only',reviewed:'Reviewed answer',excerpt:'Transcript excerpt',generated:'AI summary of transcripts',custom:'Answer to your question',metadata:'Video details'};
+function render(result,question){
  const x=$('#results');x.hidden=false;
- const top=el('div',null,'answer');top.append(el('div',labels[result.type]||'Archive result','tag'),el('p',result.text));
+ const top=el('div',null,'answer');top.append(el('div',labels[result.type]||'Archive result','tag'));
+ top.append(el('h3',question,'asked-question'));
+ if(result.parts?.length){
+  for(const part of result.parts){
+   const section=el('div',null,'answer-part');
+   section.append(el('h4',part.question),el('p',part.text));
+   top.append(section);
+  }
+ } else top.append(el('p',result.text));
  x.replaceChildren(el('h2','Archive answer'),top);
  for(const h of result.hits){
   const c=el('article',null,'result-card');
-  c.append(el('span',h.kind==='chapter'?'Chapter lead':h.kind==='review'?'Reviewed evidence':'Transcript evidence','tag'));
+  c.append(el('span',h.kind==='chapter'?'Chapter lead':h.kind==='review'?'Reviewed evidence':h.kind==='video'?'Video source':'Transcript evidence','tag'));
   c.append(el('h3',h.title||h.video.title),el('p',meta(h.video),'quiet'));
-  c.append(link('Watch from '+clock(h.start)+(h.end?' to '+clock(h.end):''),yt(h.video.id,h.start)));
+  c.append(link(h.kind==='video'?'Watch on YouTube':'Watch from '+clock(h.start)+(h.end?' to '+clock(h.end):''),yt(h.video.id,h.start)));
   if(safeLink(h.evidenceUrl)){const line=el('p',null,'quiet');line.append(link('Read transcript source',h.evidenceUrl));c.append(line);}
-  if(!h.refs?.length)c.append(el('p',h.kind==='review'?'No reference was identified in this reviewed clip.':'References: not independently checked for this segment.','quiet'));
+  if(!h.refs?.length&&h.kind!=='video')c.append(el('p',h.kind==='review'?'No reference was identified in this reviewed clip.':'References: not independently checked for this segment.','quiet'));
   for(const ref of h.refs||[]){
    const b=auditBadge(ref);const p=el('p',b+' · '+(ref.locator||'Reference not identified'),b==='Incorrect citation'?'warning':'quiet');
    if(ref.note&&b!=='Unverified')p.append(document.createTextNode(' · '+ref.note));
@@ -44,13 +52,13 @@ function render(result){
 async function ask(q){
  if(!data||!q.trim())return;
  const seq=++latest;
- const local=answer(visibleData(),q); render(local);
+ const local=answer(visibleData(),q); render(local,q);
  // Browser-imported captions never leave the device. The optional server uses only its indexed corpus.
  if(location.protocol==='file:'||imported.length||!local.hits.some(h=>h.kind==='transcript'))return;
  try{
   const r=await fetch(new URL('./api/ask',location.href),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
   if(!r.ok||!r.headers.get('Content-Type')?.includes('application/json'))return;
-  const remote=await r.json();if(seq===latest&&remote.type==='generated')render(remote);
+  const remote=await r.json();if(seq===latest&&remote.type==='generated')render(remote,q);
  }catch{/* Local evidence remains usable. */}
 }
 $('#ask').addEventListener('submit',e=>{e.preventDefault();if($('#question').reportValidity())ask($('#question').value)});

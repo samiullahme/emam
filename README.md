@@ -13,7 +13,7 @@ npm test
 npm start
 ```
 
-Open **http://127.0.0.1:3000**. Try “Who created God?”, which opens a reviewed, source-linked answer, or “Giving zakat to a friend in debt”, which points to session 262 at 58:02. To host the keyless pilot, serve the contents of `dist/` over HTTPS with any static host. Opening `index.html` directly is not supported.
+Open **http://127.0.0.1:3000**. Try “Who created God?”, which opens a reviewed, source-linked answer, or “Giving zakat to a friend in debt”, which points to session 262 at 58:02. You can also ask one or multiple original questions in the same submission. The browser composes answers from the relevant reviewed details, quotes imported caption evidence when relevant, and marks questions or clauses it cannot answer. The keyless version is evidence-driven and does not require an LLM. To host the keyless pilot, serve the contents of `dist/` over HTTPS with any static host. Opening `index.html` directly is not supported.
 
 ## Add transcripts
 

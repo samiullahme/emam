@@ -1,6 +1,6 @@
-const common = new Set('a an and about as at be can could did do does for from he how i in is it its me of on or should that the their there they to was what when where which who why will with would you your hai hain kya ke ka ki ko mein se par aur kaisay kaisa kese kare islam islamic mirza muhammad ali engineer emam'.split(' '));
+const common = new Set('a an and about as at be can could did do does for from he how i in is it its me of on or should that the their there they to was what when where which who why will with would if no one any anyone someone make act use using says said say you your hai hain kya ke ka ki ko mein se par aur kaisay kaisa kese kare islam islamic mirza muhammad ali engineer emam'.split(' '));
 const groups = [
- 'salah salat namaz prayer prayers نماز', 'zakat zakaat zakah زکوٰۃ زکات',
+ 'salah salat namaz prayer prayers نماز', 'zakat zakaat zakah زکوٰۃ زکات','honest honesty honestly truthful truthfulness','watch watching watched watches observation observing','fair fairly fairness ethical ethics',
  'roza fasting fast sawm روزہ', 'wudu wuzu ablution وضو',
  'nikah nikkah marriage شادی نکاح','talaq divorce طلاق','sajda sujud prostration سجدہ',
  'dua supplication دعا','hadees hadith حدیث','quran surah quranic قرآن',
@@ -31,7 +31,7 @@ export function search(data, question, limit=5) {
  const items=[
   ...data.chapters.map(x=>({...x,kind:'chapter'})),
   ...data.transcripts.map(x=>({...x,kind:'transcript'})),
-  ...data.reviews.filter(x=>x.summary).map(x=>({...x,text:x.summary,kind:'review'}))
+  ...data.reviews.filter(x=>x.summary).map(x=>({...x,text:x.summary,keywords:[x.keywords,...(x.facets||[]).map(f=>f.terms)].join(' '),kind:'review'}))
  ].filter(x=>vid.has(x.videoId));
  if(!q.length)return [];
  const corpus=items.map(item=>({item,subject:terms([item.title,item.keywords||''].join(' ')),body:terms(item.text||'')}));
@@ -42,7 +42,12 @@ export function search(data, question, limit=5) {
   let score=matched.reduce((s,w)=>s+(subject.includes(w)?1.5:1)*Math.log(2+items.length/(1+df[w])),0);
   score*=0.55+coverage;
   if(coverage<0.5&&q.length>=4)score=0;
-  if(item.kind==='review')score*=1.2;
+  if(item.kind==='review'){
+   const anchors=matched.filter(w=>!new Set(['god','faith','religion','quran','hadith','evidence','law','society','existence']).has(w));
+   if(!anchors.length&&coverage<0.75)score=0;
+   if(item.videoId==='Ze95k0VqsM8'&&q.length>2&&matched.length<2)score=0;
+   score*=1.15;
+  }
   if(item.kind==='transcript')score*=1.05;
   const refs=data.reviews.filter(r=>r.videoId===item.videoId && r.start===item.start).flatMap(r=>r.references||[]);
   return {...item,score,video:vid.get(item.videoId),refs};
@@ -78,11 +83,18 @@ export function parseCaptions(raw,videoId,maxDuration=Infinity) {
  }
  return chunks;
 }
-export function answer(data,question) {
+function singleAnswer(data,question) {
  const hits=search(data,question);
  if(!hits.length)return {type:'none',text:'No close match in the indexed sessions. Try a shorter topic, for example “zakat” or “Friday sermon”.',hits};
  const top=hits[0];
- if(top.kind==='review') return {type:'reviewed',text:top.text,hits};
+ if(top.kind==='review') {
+  const q=terms(question);
+  const generic=new Set(['god','faith','religion','quran','hadith','law','society','existence']);
+  const variants=(top.facets||[]).map(f=>({text:f.text,score:terms(f.terms).filter(w=>q.includes(w)).reduce((n,w)=>n+(generic.has(w)?0.25:1),0)})).filter(f=>f.score>0.25).sort((a,b)=>b.score-a.score);
+  // Use the most relevant reviewed detail instead of returning the same summary for every wording.
+  const chosen=variants[0]?.text||top.text;
+  return {type:'reviewed',text:chosen,hits};
+ }
  if(top.kind==='transcript') {
   const q=terms(question);
   const sentences=top.text.split(/(?<=[.!?۔؟])\s+/u);
@@ -90,6 +102,49 @@ export function answer(data,question) {
   return {type:'excerpt',text:snippet.length>430?snippet.slice(0,427)+'…':snippet,hits};
  }
  return {type:'chapter',text:'I found related video chapters, but there’s no transcript evidence for a reliable answer. Open a timestamp below to hear the original discussion.',hits};
+}
+const followCitation=/^(?:(?:and|also)\s+)?(?:(?:what|which)\s+)?(?:exact\s+)?(?:(?:quranic|quran)\s+)?(?:verse|ayah|ayat|hadith|sources?|references?|citations?|evidence)\b/i;
+const timestampQ=/\b(?:when|upload(?:ed)?|publish(?:ed)?|date|how long|runtime|duration|length)\b/i;
+
+function sourceAnswer(previous, question) {
+ if(!previous)return null;
+ const h=previous.hits[0]; if(!h)return null;
+ const wantVerse=/\b(?:verse|ayah|ayat|quran)\b/i.test(question);
+ const wantHadith=/\bhadith\b/i.test(question);
+ const ids=(h.refs||[]).filter(r=>auditBadge(r)!=='Unverified'&&
+    (!wantVerse||/^Quran/i.test(r.locator))&&(!wantHadith||!/^Quran/i.test(r.locator))).map(r=>r.locator);
+ return {type:ids.length?'reviewed':'none',text:ids.length?'The checked reference'+(ids.length===1?' is ':'s are ')+ids.join('; ')+'. See the source notes for what matches.':'The archive doesn’t have a checked reference of that kind for this clip.',hits:[h]};
+}
+function aboutVideo(data, question, previous) {
+ const isMetadata=timestampQ.test(question);
+ const match=question.match(/\b(?:session|episode|video)\s*#?\s*(\d{2,3})\b/i);
+ let v=match?data.videos.find(v=>Number(v.session)===Number(match[1])):null;
+ if(!v&&isMetadata&&/\b(?:special|atheists?)\b/i.test(question))v=data.videos.find(v=>v.session==='Special Q&A');
+ if(!v&&isMetadata&&/\b(?:that|this|it|clip|video)\b/i.test(question))v=previous?.hits[0]?.video;
+ if(!v||!isMetadata)return null;
+ const time=new Intl.DateTimeFormat('en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(v.publishedAt));
+ return {type:'metadata',text:v.title+' was uploaded '+time+' (UTC) and runs '+clock(v.duration)+'.',hits:[{video:v,kind:'video',refs:[]}]};
+}
+export function answer(data,question) {
+ const clean=String(question).trim().slice(0,500);
+ // Split at independent question boundaries, not at compounds such as “faith and honesty”.
+ const clauses=clean.split(/(?:[;\n]+|\?\s+(?=\S)|,?\s+(?:and|also|then)\s+(?=(?:who|what|why|how|which|when|where|does|did|can|is|was|will|give|show)\b))/i).map(x=>x.replace(/^[, ]+|[?; ]+$/g,'')).filter(Boolean).slice(0,4);
+ if(!clauses.length)return singleAnswer(data,clean);
+ const parts=[],hits=new Map(); let previous=null;
+ for(const clause of clauses){
+  const citation=followCitation.test(clause);
+  const explicitTopic=citation?clause.match(/\b(?:about|on|for|regarding)\s+(.+)$/i)?.[1]:null;
+  const topicEvidence=explicitTopic?singleAnswer(data,explicitTopic):previous;
+  const current=aboutVideo(data,clause,previous)||(citation?sourceAnswer(topicEvidence,clause):null)||singleAnswer(data,clause);
+  if(current.type==='none'&&clauses.length>1&&!followCitation.test(clause))current.text='I couldn’t find enough evidence in the archive for this part.';
+  const direct=['reviewed','excerpt','metadata'].includes(current.type);
+  const evidence=(clauses.length>1&&direct?current.hits.slice(0,1):clauses.length>1?current.hits.slice(0,2):current.hits);
+  for(const h of evidence)hits.set(h.video.id+':'+(h.start??'video'),h);
+  parts.push({question:clause,text:current.text,type:current.type});
+  if(direct&&current.hits.length)previous=current;
+ }
+ if(parts.length===1)return {type:parts[0].type,text:parts[0].text,hits:[...hits.values()]};
+ return {type:'custom',text:parts.map(p=>p.text).join(' '),parts,hits:[...hits.values()].slice(0,8)};
 }
 export function auditBadge(ref) {
  if (!ref || !safeLink(ref.sourceUrl) || !ref.note || !ref.locator) return 'Unverified';

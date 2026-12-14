@@ -387,6 +387,16 @@
           "note": "This matches his description of someone calling on God in distress, then acting as if they never called. The precise verse number is not clear in the transcript.",
           "status": "matched"
         }
+      ],
+      "facets": [
+        {
+          "terms": "turn pray hardship trouble distress suffering crisis musibat mushkil forget ease",
+          "text": "Mirza says people often call on God in distress and forget that dependence once life gets easier."
+        },
+        {
+          "terms": "emotion mood feeling existence proof kafiyyat",
+          "text": "He accepts that hardship changes how people feel, but does not take that as evidence that God is only a feeling."
+        }
       ]
     },
     {
@@ -397,7 +407,17 @@
       "keywords": "money wealth rich human relationships family companionship loneliness need others khuda zaroorat",
       "summary": "Mirza says wealth does not make people self-sufficient. He uses isolation and missing family as examples of needs money cannot remove.",
       "evidenceUrl": "https://pickscribe.com/v/Ze95k0VqsM8",
-      "references": []
+      "references": [],
+      "facets": [
+        {
+          "terms": "money rich wealth self sufficient wealthy resource paise replace needs",
+          "text": "Mirza says money cannot make a person self-sufficient. Even wealthy people can still need other people."
+        },
+        {
+          "terms": "family companionship loneliness alone isolation relationships support",
+          "text": "He uses the example of people in isolation missing their families to show that companionship is a need wealth cannot replace."
+        }
+      ]
     },
     {
       "videoId": "Ze95k0VqsM8",
@@ -407,7 +427,17 @@
       "keywords": "religion society practical benefit ethics morality law values rights secular dunya faida",
       "summary": "Mirza argues that a society can benefit from honesty and the rule of law regardless of how its people identify religiously. He presents those duties as central to religion.",
       "evidenceUrl": "https://pickscribe.com/v/Ze95k0VqsM8",
-      "references": []
+      "references": [],
+      "facets": [
+        {
+          "terms": "law order ethics honesty morality values moral rules justice human rights benefit practical nation society",
+          "text": "Mirza argues that honesty, basic rights and the rule of law make a practical difference regardless of a society’s religious identity."
+        },
+        {
+          "terms": "secular nonreligious prosperity success atheists countries follow",
+          "text": "He distinguishes a society’s religious label from whether it actually follows rules that support a stable society."
+        }
+      ]
     },
     {
       "videoId": "Ze95k0VqsM8",
@@ -430,6 +460,16 @@
           "note": "The passage explicitly forbids retaining a wife in order to harm her. The match is to the wording, not a stated verse number.",
           "status": "matched"
         }
+      ],
+      "facets": [
+        {
+          "terms": "faith belief accountability nobody watching cameras surveillance honest behavior without watch unseen conscience",
+          "text": "Mirza argues that belief in God holds a person accountable even when there’s no camera, observer or legal consequence."
+        },
+        {
+          "terms": "spouse divorce talaq reconcile reconciliation humiliate harm take back wife marriage",
+          "text": "He uses divorce as an example: permission to reconcile is not permission to take someone back in order to hurt or humiliate them."
+        }
       ]
     },
     {
@@ -446,6 +486,12 @@
           "sourceUrl": "https://sunnah.com/bukhari:2680",
           "note": "Umm Salama’s narration matches the example: a misleadingly persuasive party may receive a judgment that does not make the disputed right theirs. The clip does not establish this numbering.",
           "status": "matched"
+        }
+      ],
+      "facets": [
+        {
+          "terms": "court judge judgement judgment testimony case dishonest lying persuade persuades evidence lawyers witnesses legal winning ruling fire deceptively",
+          "text": "Mirza recounts a warning that winning a case by misleading a judge does not turn another person’s right into yours."
         }
       ]
     },
@@ -470,6 +516,20 @@
           "note": "This narration contains the sequence of questions about who created things and then who created God; it is a matching narration, not a collection number confirmed at the timestamp.",
           "status": "matched"
         }
+      ],
+      "facets": [
+        {
+          "terms": "chains chain regress infinite dawkins boeing complexity complex cause causation creator creation explanation",
+          "text": "Mirza argues that adding another creator at every step never explains where the chain begins. He treats God as uncreated."
+        },
+        {
+          "terms": "create made created god allah khuda paida maker uncreated existence originated beginning",
+          "text": "Mirza’s answer is that God is uncreated: he doesn’t put God in the same category as the things God creates."
+        },
+        {
+          "terms": "ikhlas samad beget born begotten parent children son offspring self sufficient comparable",
+          "text": "He invokes Al-Ikhlas, which describes Allah as self-sufficient, neither begetting nor begotten, and without an equal."
+        }
       ]
     },
     {
@@ -480,7 +540,13 @@
       "keywords": "debate atheism atheist questions god existence foundation algebra calculus prophethood arguments pehle bunyad",
       "summary": "Mirza says he starts with the existence of God rather than prophethood. He compares the order to learning algebra before attempting calculus.",
       "evidenceUrl": "https://pickscribe.com/v/Ze95k0VqsM8",
-      "references": []
+      "references": [],
+      "facets": [
+        {
+          "terms": "start begin first prophethood prophet debate foundation establish prophets atheist disbelief algebra calculus",
+          "text": "Mirza says he starts a debate with whether God exists before discussing prophethood. He compares it to learning algebra before calculus."
+        }
+      ]
     }
   ]
 }
