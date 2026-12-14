@@ -1,5 +1,5 @@
 {
-  "selection": "Ten recent Sunday public Q&A sessions (255–264), not an all-time view ranking.",
+  "selection": "Ten selected official-channel Q&A videos: nine Sunday sessions and one special session with reviewed answers.",
   "videos": [
     {
       "id": "teR3_TOfqOY",
@@ -83,13 +83,13 @@
       "source": "https://askemam.pk/watch?v=mSFPcf2bgYA"
     },
     {
-      "id": "tR_sW1T8080",
-      "session": 255,
-      "title": "Sunday Public Q&A · Session 255",
+      "id": "Ze95k0VqsM8",
+      "session": "Special Q&A",
+      "title": "Ten questions about God and religion",
       "channel": "Engineer Muhammad Ali Mirza - Official Channel",
-      "publishedAt": "2026-10-07T17:09:58Z",
-      "duration": 6897,
-      "source": "https://askemam.pk/watch?v=tR_sW1T8080"
+      "publishedAt": "2022-12-07T10:01:58Z",
+      "duration": 4495,
+      "source": "https://askemam.pk/watch?v=Ze95k0VqsM8"
     }
   ],
   "chapters": [
@@ -368,38 +368,119 @@
       "start": 2513,
       "title": "The conditions for declaring a Muslim an unbeliever",
       "keywords": "takfir takfeer kufr"
-    },
-    {
-      "videoId": "tR_sW1T8080",
-      "start": 86,
-      "title": "Keeping leftover money from shopping on someone’s behalf",
-      "keywords": "sauda bache paise"
-    },
-    {
-      "videoId": "tR_sW1T8080",
-      "start": 1069,
-      "title": "Whether a twitching eye is an omen",
-      "keywords": "aankh pharakna superstition"
-    },
-    {
-      "videoId": "tR_sW1T8080",
-      "start": 2361,
-      "title": "When to raise the index finger in tashahhud",
-      "keywords": "ungli salah namaz"
-    },
-    {
-      "videoId": "tR_sW1T8080",
-      "start": 3174,
-      "title": "Whether a parent’s sins explain what happens to their children",
-      "keywords": "aulad mukafat amal punishment"
-    },
-    {
-      "videoId": "tR_sW1T8080",
-      "start": 3268,
-      "title": "The report that Adam invoked Muhammad as a means of intercession",
-      "keywords": "wasila waseela mustadrak hadith"
     }
   ],
   "transcripts": [],
-  "reviews": []
+  "reviews": [
+    {
+      "videoId": "Ze95k0VqsM8",
+      "start": 90,
+      "end": 146,
+      "title": "Why do people turn to God in hardship?",
+      "keywords": "god khuda allah hardship adversity difficulties trouble suffering duaa dua musibat",
+      "summary": "Mirza accepts that people often pray in hardship and forget God when it passes. He argues that this pattern does not make God merely a feeling.",
+      "evidenceUrl": "https://pickscribe.com/v/Ze95k0VqsM8",
+      "references": [
+        {
+          "locator": "Quran 10:12 (Yunus)",
+          "sourceUrl": "https://quran.com/10/12",
+          "note": "This matches his description of someone calling on God in distress, then acting as if they never called. The precise verse number is not clear in the transcript.",
+          "status": "matched"
+        }
+      ]
+    },
+    {
+      "videoId": "Ze95k0VqsM8",
+      "start": 465,
+      "end": 501,
+      "title": "Can money replace the need for others?",
+      "keywords": "money wealth rich human relationships family companionship loneliness need others khuda zaroorat",
+      "summary": "Mirza says wealth does not make people self-sufficient. He uses isolation and missing family as examples of needs money cannot remove.",
+      "evidenceUrl": "https://pickscribe.com/v/Ze95k0VqsM8",
+      "references": []
+    },
+    {
+      "videoId": "Ze95k0VqsM8",
+      "start": 775,
+      "end": 829,
+      "title": "Does religion have practical value in society?",
+      "keywords": "religion society practical benefit ethics morality law values rights secular dunya faida",
+      "summary": "Mirza argues that a society can benefit from honesty and the rule of law regardless of how its people identify religiously. He presents those duties as central to religion.",
+      "evidenceUrl": "https://pickscribe.com/v/Ze95k0VqsM8",
+      "references": []
+    },
+    {
+      "videoId": "Ze95k0VqsM8",
+      "start": 1341,
+      "end": 1390,
+      "title": "Why does faith matter when nobody is watching?",
+      "keywords": "god faith accountability society ethics cameras law divorce talaq reconciliation baqarah mistreat spouse",
+      "summary": "Mirza describes belief in God as accountability beyond what the law can see. He uses reconciliation after divorce as an example: permission to reconcile is not permission to humiliate or harm a spouse.",
+      "evidenceUrl": "https://pickscribe.com/v/Ze95k0VqsM8",
+      "references": [
+        {
+          "locator": "Quran 2:229 (Al-Baqarah)",
+          "sourceUrl": "https://quran.com/2/229",
+          "note": "The passage limits reversible divorce to two occasions and calls for honourable retention or release. The match is to the wording, not a stated verse number.",
+          "status": "matched"
+        },
+        {
+          "locator": "Quran 2:231 (Al-Baqarah)",
+          "sourceUrl": "https://quran.com/2/231",
+          "note": "The passage explicitly forbids retaining a wife in order to harm her. The match is to the wording, not a stated verse number.",
+          "status": "matched"
+        }
+      ]
+    },
+    {
+      "videoId": "Ze95k0VqsM8",
+      "start": 1403,
+      "end": 1455,
+      "title": "Can a favourable court ruling make a dishonest claim right?",
+      "keywords": "court ruling judge lawyer case dishonesty arguments fire witnesses hadith haq",
+      "summary": "Mirza recounts a warning from the Prophet: winning a case through more persuasive testimony does not make someone else’s right yours.",
+      "evidenceUrl": "https://pickscribe.com/v/Ze95k0VqsM8",
+      "references": [
+        {
+          "locator": "Sahih al-Bukhari 2680 (parallel wording)",
+          "sourceUrl": "https://sunnah.com/bukhari:2680",
+          "note": "Umm Salama’s narration matches the example: a misleadingly persuasive party may receive a judgment that does not make the disputed right theirs. The clip does not establish this numbering.",
+          "status": "matched"
+        }
+      ]
+    },
+    {
+      "videoId": "Ze95k0VqsM8",
+      "start": 3400,
+      "end": 3539,
+      "title": "Who created God?",
+      "keywords": "god allah khuda creator created create uncreated who made dawkins boeing regression ikhlas samad paida kisne atheist",
+      "summary": "Mirza argues that explaining every creator through another creator never resolves the question. He treats God as uncreated and invokes Al-Ikhlas to distinguish God from created beings.",
+      "evidenceUrl": "https://pickscribe.com/v/Ze95k0VqsM8",
+      "references": [
+        {
+          "locator": "Quran 112:2–4 (Al-Ikhlas)",
+          "sourceUrl": "https://quran.com/al-ikhlas",
+          "note": "The passage he invokes describes Allah as self-sufficient, neither begetting nor begotten, with none comparable to Him.",
+          "status": "verified"
+        },
+        {
+          "locator": "Sahih al-Bukhari 3276 (parallel wording)",
+          "sourceUrl": "https://sunnah.com/bukhari:3276",
+          "note": "This narration contains the sequence of questions about who created things and then who created God; it is a matching narration, not a collection number confirmed at the timestamp.",
+          "status": "matched"
+        }
+      ]
+    },
+    {
+      "videoId": "Ze95k0VqsM8",
+      "start": 3880,
+      "end": 3933,
+      "title": "Why start with the existence of God in debates?",
+      "keywords": "debate atheism atheist questions god existence foundation algebra calculus prophethood arguments pehle bunyad",
+      "summary": "Mirza says he starts with the existence of God rather than prophethood. He compares the order to learning algebra before attempting calculus.",
+      "evidenceUrl": "https://pickscribe.com/v/Ze95k0VqsM8",
+      "references": []
+    }
+  ]
 }

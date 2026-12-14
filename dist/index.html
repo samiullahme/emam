@@ -21,10 +21,11 @@
     <p>Explore Engineer Muhammad Ali Mirza’s Sunday Q&A sessions. Find the moment a question comes up, then check what the video and its references actually support.</p>
     <form id="ask" novalidate>
       <label class="sr" for="question">Ask about the Q&A sessions</label>
-      <input id="question" placeholder="What did he discuss about zakat?" maxlength="500" required>
+      <input id="question" placeholder="Who created God?" maxlength="500" required>
       <button id="submit" type="submit">Ask the archive</button>
     </form>
     <div class="suggests" aria-label="Example questions">
+      <button type="button" data-q="Who created God?">Who created God?</button>
       <button type="button" data-q="Giving zakat to a friend in debt">Zakat & debt</button>
       <button type="button" data-q="What about combining Zuhr and Asr at work?">Combining prayers</button>
       <button type="button" data-q="Does he discuss online nikah?">Online nikah</button>
@@ -33,13 +34,13 @@
   <section class="strip" aria-label="Archive coverage">
     <div><strong id="video-count">–</strong><span>source videos</span></div>
     <div><strong id="chapter-count">–</strong><span>indexed chapters</span></div>
-    <div><strong id="caption-count">–</strong><span>videos with captions loaded</span></div>
+    <div><strong id="review-count">–</strong><span>reviewed answers</span></div>
   </section>
   <p class="coverage" id="coverage">Loading the pilot archive…</p>
   <section id="results" class="results" aria-live="polite" aria-atomic="true" hidden></section>
   <section aria-labelledby="video-title" class="library">
     <div class="eyebrow">THE LIBRARY</div>
-    <h2 id="video-title">Sunday Q&A sessions</h2>
+    <h2 id="video-title">Indexed Q&A videos</h2>
     <div id="videos" class="grid"></div>
   </section>
 </main>

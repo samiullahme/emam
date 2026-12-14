@@ -8,8 +8,8 @@ const v=data.videos.find(v=>v.session===262);
 const sample='WEBVTT\n\n00:58:02.000 --> 00:58:10.000\nA fictional caption mentions zakat and a friend in debt.\n\n00:58:11.000 --> 00:58:19.000\nTest caption only.';
 test('seed integrity, source IDs, upload dates, durations and ordering',()=>{
  assert.equal(data.videos.length,10);assert.equal(new Set(data.videos.map(v=>v.id)).size,10);
- assert.equal(data.chapters.length,51);
- for(const v of data.videos){assert.ok(v.duration>5000);assert.ok(Date.parse(v.publishedAt));assert.match(yt(v.id),/^https:\/\/www\.youtube\.com\/watch/);}
+ assert.equal(data.chapters.length,46); assert.equal(data.reviews.length,7);
+ for(const v of data.videos){assert.ok(v.duration>0 && Number.isInteger(v.duration));assert.ok(Date.parse(v.publishedAt));assert.match(yt(v.id),/^https:\/\/www\.youtube\.com\/watch/);}
  for(const x of data.chapters){assert.ok(data.videos.some(v=>v.id===x.videoId&&x.start<v.duration));}
 });
 test('question finds a source timestamp without passing a chapter off as an answer',()=>{
@@ -49,4 +49,13 @@ test('GPT adapter limits sources to supplied transcript IDs and falls back when 
  const ask=async()=>(await fetch(url+'/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:'zakat friend debt'})})).json();
  assert.equal((await ask()).type,'generated');good=false;
  assert.equal((await ask()).type,'excerpt');
+});
+
+test('published special Q&A gives a reviewed answer and real timestamp with explicit reference status',()=>{
+ const a=answer(data,'Who created God?');
+ assert.equal(a.type,'reviewed');assert.match(a.text,/uncreated/);
+ assert.equal(yt(a.hits[0].video.id,a.hits[0].start),'https://www.youtube.com/watch?v=Ze95k0VqsM8&t=3400s');
+ assert.ok(a.hits[0].refs.some(r=>auditBadge(r)==='Verified'));
+ assert.ok(a.hits[0].refs.some(r=>auditBadge(r)==='Matching text'));
+ assert.equal(answer(data,'court ruling dishonest claim').type,'reviewed');
 });

@@ -8,14 +8,14 @@ let data,imported=[],latest=0;
 function visibleData(){return {...data,transcripts:[...data.transcripts.filter(x=>!imported.some(y=>y.videoId===x.videoId)),...imported]}}
 function counts(){
  const d=visibleData();$('#video-count').textContent=d.videos.length;$('#chapter-count').textContent=d.chapters.length;
- $('#caption-count').textContent=new Set(d.transcripts.map(x=>x.videoId)).size;
+ $('#review-count').textContent=d.reviews.filter(x=>x.summary).length;
 }
 function renderVideos(){
  for(const v of data.videos){
   const c=el('article',null,'card');
-  c.append(el('div','SESSION '+v.session,'eyebrow'),el('h3',v.title),el('p',meta(v),'quiet'));
+  c.append(el('div',typeof v.session==='number'?'SESSION '+v.session:'SPECIAL Q&A','eyebrow'),el('h3',v.title),el('p',meta(v),'quiet'));
   const l=el('div',null,'links');l.append(link('Watch on YouTube',yt(v.id)));
-  if(safeLink(v.source))l.append(link('Chapter source',v.source));c.append(l);
+  if(safeLink(v.source))l.append(link('Video catalog',v.source));c.append(l);
   $('#videos').append(c);const opt=el('option',v.title);opt.value=v.id;$('#video-select').append(opt);
  }
 }
@@ -29,7 +29,8 @@ function render(result){
   c.append(el('span',h.kind==='chapter'?'Chapter lead':h.kind==='review'?'Reviewed evidence':'Transcript evidence','tag'));
   c.append(el('h3',h.title||h.video.title),el('p',meta(h.video),'quiet'));
   c.append(link('Watch from '+clock(h.start)+(h.end?' to '+clock(h.end):''),yt(h.video.id,h.start)));
-  if(!h.refs?.length)c.append(el('p','References: not independently checked for this segment.','quiet'));
+  if(safeLink(h.evidenceUrl)){const line=el('p',null,'quiet');line.append(link('Read transcript source',h.evidenceUrl));c.append(line);}
+  if(!h.refs?.length)c.append(el('p',h.kind==='review'?'No reference was identified in this reviewed clip.':'References: not independently checked for this segment.','quiet'));
   for(const ref of h.refs||[]){
    const b=auditBadge(ref);const p=el('p',b+' · '+(ref.locator||'Reference not identified'),b==='Incorrect citation'?'warning':'quiet');
    if(ref.note&&b!=='Unverified')p.append(document.createTextNode(' · '+ref.note));
@@ -72,7 +73,7 @@ $('#caption-form').addEventListener('submit',async e=>{
 try{
  const r=await fetch(new URL('./data/pilot.json',location.href));
  if(!r.ok)throw Error();data=await r.json();counts();renderVideos();
- $('#coverage').textContent=data.selection+' Chapter topics are not transcripts.';
+ $('#coverage').textContent=data.selection+' Reviewed answers use timestamped source material. Chapter leads link to the video without guessing the answer.';
 }catch{
  $('#coverage').textContent='The archive could not load. Refresh, or start the local server if opening the source checkout.';
  $('#submit').disabled=true;$('#open-import').disabled=true;

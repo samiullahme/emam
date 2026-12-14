@@ -1,6 +1,8 @@
 # EMAM Q&A Explorer
 
-An independent search pilot for Engineer Muhammad Ali Mirza’s public Q&A sessions. The starter data covers ten **recent** official-channel uploads (sessions 255–264), not the ten most viewed across the channel. It contains 51 paraphrased chapter leads with links, upload dates and video runtimes. The [AskEMAM catalog](https://askemam.pk/) supplies the chapter offsets and mirrored video metadata; each record links to its source.
+An independent search MVP for Engineer Muhammad Ali Mirza’s public Q&A. The corpus contains ten selected official-channel videos: nine recent Sunday sessions (256–264) and one special Q&A. It includes 46 paraphrased Sunday chapter leads, seven reviewed summaries from the special Q&A and six reference checks against primary texts. It is not an all-time view ranking.
+
+The [AskEMAM catalog](https://askemam.pk/) supplies chapter offsets and video metadata. The seven original paraphrases use the [timestamped public transcript of the special Q&A](https://pickscribe.com/v/Ze95k0VqsM8). Full third-party captions are not copied into this public repository. The transcript may have recognition errors, so the video remains the source of record. Each answer links to the clip and transcript evidence.
 
 ## Run it
 
@@ -11,11 +13,11 @@ npm test
 npm start
 ```
 
-Open **http://127.0.0.1:3000**. Try “Giving zakat to a friend in debt”, which points to session 262 at 58:02. To host the keyless pilot, serve the contents of `dist/` over HTTPS with any static host. Opening `index.html` directly is not supported.
+Open **http://127.0.0.1:3000**. Try “Who created God?”, which opens a reviewed, source-linked answer, or “Giving zakat to a friend in debt”, which points to session 262 at 58:02. To host the keyless pilot, serve the contents of `dist/` over HTTPS with any static host. Opening `index.html` directly is not supported.
 
 ## Add transcripts
 
-The pilot contains **zero transcripts** and **zero audited scripture citations**. Chapter titles are navigation leads; the app deliberately does not treat them as answers or extract a supposed reference from them. YouTube’s [official captions download endpoint](https://developers.google.com/youtube/v3/docs/captions/download) requires permission to edit a video’s captions.
+The public data contains reviewed paraphrases, not raw third-party caption files. Where only a chapter title was available, the app offers a navigation lead and does not invent an answer or a citation. YouTube’s [official captions download endpoint](https://developers.google.com/youtube/v3/docs/captions/download) requires permission to edit a video’s captions.
 
 - **Try a file privately:** choose **Import captions** in the app and select a matching SRT or WebVTT. These imports remain in browser memory, are not sent to a server and disappear on refresh. Search then returns a labeled transcript excerpt with its time range.
 - **Build a shared corpus:** use caption files you have permission to store and distribute. `npm run import -- LkH19xH87ZA path/to/session-262.vtt` writes indexed segments to `dist/data/pilot.json`. Do not commit copyrighted or private transcripts without permission: this repository is public. Add future videos and chapter offsets to the same JSON, using real YouTube IDs, ISO upload dates, and runtimes in seconds.
@@ -38,4 +40,4 @@ Add a record to `reviews` in the corpus for the exact video and segment start. A
 }
 ```
 
-Use `verified` when the reference and quoted substance match, `incorrect` only for a documented mismatch, `disputed` for a documented interpretation/authenticity dispute, and `unverified` otherwise. Different editions can use different numbering. The app never lets GPT assign these verdicts.
+Use `verified` when the source can be identified in the clip and the quoted substance matches, `matched` for identifiable parallel wording where the exact source or numbering was not specified, `incorrect` only for a documented mismatch, `disputed` for a documented interpretation/authenticity dispute, and `unverified` otherwise. Different editions can use different numbering. The app never lets GPT assign these verdicts.

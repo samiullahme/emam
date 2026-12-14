@@ -6,7 +6,7 @@ const groups = [
  'dua supplication دعا','hadees hadith حدیث','quran surah quranic قرآن',
  'sood riba interest سود','juma jummah friday جمعہ','walidain parents والدین',
  'azaan adhan azan اذان', 'ghusl bath غسل','khwab dream dreams خواب',
- 'paise money پیسے','sona gold سونا','sadqa sadaqah charity صدقہ'
+ 'god allah khuda خدا اللہ','create creates created creator made paida پیدا','paise money پیسے','sona gold سونا','sadqa sadaqah charity صدقہ'
 ];
 const synonyms = new Map(groups.flatMap(g=>g.split(' ').map(x=>[x,g.split(' ')[0]])));
 export function terms(s) {
@@ -93,5 +93,5 @@ export function answer(data,question) {
 }
 export function auditBadge(ref) {
  if (!ref || !safeLink(ref.sourceUrl) || !ref.note || !ref.locator) return 'Unverified';
- return ({verified:'Verified',incorrect:'Incorrect citation',disputed:'Disputed'})[ref.status]??'Unverified';
+ return ({verified:'Verified',matched:'Matching text',incorrect:'Incorrect citation',disputed:'Disputed'})[ref.status]??'Unverified';
 }
