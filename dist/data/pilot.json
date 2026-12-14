@@ -1,0 +1,405 @@
+{
+  "selection": "Ten recent Sunday public Q&A sessions (255–264), not an all-time view ranking.",
+  "videos": [
+    {
+      "id": "teR3_TOfqOY",
+      "session": 264,
+      "title": "Sunday Public Q&A · Session 264",
+      "channel": "Engineer Muhammad Ali Mirza - Official Channel",
+      "publishedAt": "2026-12-10T09:13:11Z",
+      "duration": 6336,
+      "source": "https://askemam.pk/watch?v=teR3_TOfqOY"
+    },
+    {
+      "id": "pD1CfA3HNug",
+      "session": 263,
+      "title": "Sunday Public Q&A · Session 263",
+      "channel": "Engineer Muhammad Ali Mirza - Official Channel",
+      "publishedAt": "2026-12-03T04:49:29Z",
+      "duration": 7411,
+      "source": "https://askemam.pk/watch?v=pD1CfA3HNug"
+    },
+    {
+      "id": "LkH19xH87ZA",
+      "session": 262,
+      "title": "Sunday Public Q&A · Session 262",
+      "channel": "Engineer Muhammad Ali Mirza - Official Channel",
+      "publishedAt": "2026-11-26T08:20:34Z",
+      "duration": 6813,
+      "source": "https://askemam.pk/watch?v=LkH19xH87ZA"
+    },
+    {
+      "id": "QThxiS6xPFA",
+      "session": 261,
+      "title": "Sunday Public Q&A · Session 261",
+      "channel": "Engineer Muhammad Ali Mirza - Official Channel",
+      "publishedAt": "2026-11-19T06:46:55Z",
+      "duration": 6104,
+      "source": "https://askemam.pk/watch?v=QThxiS6xPFA"
+    },
+    {
+      "id": "1fnGzWzFYH4",
+      "session": 260,
+      "title": "Sunday Public Q&A · Session 260",
+      "channel": "Engineer Muhammad Ali Mirza - Official Channel",
+      "publishedAt": "2026-11-13T11:56:42Z",
+      "duration": 6228,
+      "source": "https://askemam.pk/watch?v=1fnGzWzFYH4"
+    },
+    {
+      "id": "OrZfDx8M_Q0",
+      "session": 259,
+      "title": "Sunday Public Q&A · Session 259",
+      "channel": "Engineer Muhammad Ali Mirza - Official Channel",
+      "publishedAt": "2026-11-05T04:12:52Z",
+      "duration": 6480,
+      "source": "https://askemam.pk/watch?v=OrZfDx8M_Q0"
+    },
+    {
+      "id": "7GQV25lOHnM",
+      "session": 258,
+      "title": "Sunday Public Q&A · Session 258",
+      "channel": "Engineer Muhammad Ali Mirza - Official Channel",
+      "publishedAt": "2026-10-29T07:46:31Z",
+      "duration": 6158,
+      "source": "https://askemam.pk/watch?v=7GQV25lOHnM"
+    },
+    {
+      "id": "mM6iTSWID98",
+      "session": 257,
+      "title": "Sunday Public Q&A · Session 257",
+      "channel": "Engineer Muhammad Ali Mirza - Official Channel",
+      "publishedAt": "2026-10-22T06:56:03Z",
+      "duration": 6038,
+      "source": "https://askemam.pk/watch?v=mM6iTSWID98"
+    },
+    {
+      "id": "mSFPcf2bgYA",
+      "session": 256,
+      "title": "Sunday Public Q&A · Session 256",
+      "channel": "Engineer Muhammad Ali Mirza - Official Channel",
+      "publishedAt": "2026-10-15T04:58:02Z",
+      "duration": 6443,
+      "source": "https://askemam.pk/watch?v=mSFPcf2bgYA"
+    },
+    {
+      "id": "tR_sW1T8080",
+      "session": 255,
+      "title": "Sunday Public Q&A · Session 255",
+      "channel": "Engineer Muhammad Ali Mirza - Official Channel",
+      "publishedAt": "2026-10-07T17:09:58Z",
+      "duration": 6897,
+      "source": "https://askemam.pk/watch?v=tR_sW1T8080"
+    }
+  ],
+  "chapters": [
+    {
+      "videoId": "teR3_TOfqOY",
+      "start": 72,
+      "title": "Caring for a sick mother-in-law and parents",
+      "keywords": "family saas walidain care"
+    },
+    {
+      "videoId": "teR3_TOfqOY",
+      "start": 597,
+      "title": "What does an alleged spiritual shadow or possession mean?",
+      "keywords": "saya jinn"
+    },
+    {
+      "videoId": "teR3_TOfqOY",
+      "start": 1014,
+      "title": "Selling replica goods without brand permission",
+      "keywords": "business counterfeit"
+    },
+    {
+      "videoId": "teR3_TOfqOY",
+      "start": 1113,
+      "title": "Forgiving a parent over unequal inheritance",
+      "keywords": "jaidad walid estate"
+    },
+    {
+      "videoId": "teR3_TOfqOY",
+      "start": 1475,
+      "title": "A will requesting a particular funeral rite",
+      "keywords": "janaza wasiyat"
+    },
+    {
+      "videoId": "pD1CfA3HNug",
+      "start": 91,
+      "title": "Repentance after claiming prophethood",
+      "keywords": "tauba nabuwwat"
+    },
+    {
+      "videoId": "pD1CfA3HNug",
+      "start": 1061,
+      "title": "Waiting period after divorce before consummation",
+      "keywords": "iddat talaq rukhsati marriage"
+    },
+    {
+      "videoId": "pD1CfA3HNug",
+      "start": 1432,
+      "title": "Distress at learning about a twin pregnancy",
+      "keywords": "judwa anxiety"
+    },
+    {
+      "videoId": "pD1CfA3HNug",
+      "start": 1892,
+      "title": "Whether the obligatory prayers alone are enough",
+      "keywords": "farz namaz salah pray"
+    },
+    {
+      "videoId": "pD1CfA3HNug",
+      "start": 3794,
+      "title": "When the prostration of forgetfulness is required",
+      "keywords": "sajda sahw salah"
+    },
+    {
+      "videoId": "LkH19xH87ZA",
+      "start": 71,
+      "title": "Distinctions between hijab, niqab and religious covering",
+      "keywords": "parda veil"
+    },
+    {
+      "videoId": "LkH19xH87ZA",
+      "start": 937,
+      "title": "Whether there are still friends of Allah today",
+      "keywords": "wali awliya"
+    },
+    {
+      "videoId": "LkH19xH87ZA",
+      "start": 2044,
+      "title": "A new Muslim leaving home to protect their faith",
+      "keywords": "convert imaan walidain parents"
+    },
+    {
+      "videoId": "LkH19xH87ZA",
+      "start": 2981,
+      "title": "Sending blessings before supplication in prostration",
+      "keywords": "durood sajda dua namaz"
+    },
+    {
+      "videoId": "LkH19xH87ZA",
+      "start": 3482,
+      "title": "Giving zakat to a friend who is in debt",
+      "keywords": "charity maqrooz"
+    },
+    {
+      "videoId": "QThxiS6xPFA",
+      "start": 90,
+      "title": "Combining obligatory prayers and delaying Maghrib",
+      "keywords": "namaz jama qaza salah"
+    },
+    {
+      "videoId": "QThxiS6xPFA",
+      "start": 508,
+      "title": "Taking a lump sum instead of part of a pension",
+      "keywords": "sood riba finance"
+    },
+    {
+      "videoId": "QThxiS6xPFA",
+      "start": 581,
+      "title": "A Friday sermon delivered by two people in different languages",
+      "keywords": "juma jummah khutba urdu arabic"
+    },
+    {
+      "videoId": "QThxiS6xPFA",
+      "start": 1450,
+      "title": "Evidence for an imam holding a staff at the Friday sermon",
+      "keywords": "juma jummah khutba laathi"
+    },
+    {
+      "videoId": "QThxiS6xPFA",
+      "start": 2421,
+      "title": "Ritual bathing when a blocked nose prevents rinsing",
+      "keywords": "ghusl wudu"
+    },
+    {
+      "videoId": "1fnGzWzFYH4",
+      "start": 84,
+      "title": "What happens to the first marriage after a disputed court khula?",
+      "keywords": "nikah divorce talaq"
+    },
+    {
+      "videoId": "1fnGzWzFYH4",
+      "start": 327,
+      "title": "Marriage restrictions resulting from milk kinship",
+      "keywords": "razai nikah breastfeeding"
+    },
+    {
+      "videoId": "1fnGzWzFYH4",
+      "start": 841,
+      "title": "Zakat and tax on gold received as a gift",
+      "keywords": "sona gold charity"
+    },
+    {
+      "videoId": "1fnGzWzFYH4",
+      "start": 987,
+      "title": "Collecting donations during the Friday sermon",
+      "keywords": "juma jummah khutba chanda"
+    },
+    {
+      "videoId": "1fnGzWzFYH4",
+      "start": 1303,
+      "title": "When to recite Surah Al-Mulk and evening devotions",
+      "keywords": "maghrib isha wazaif azkar"
+    },
+    {
+      "videoId": "OrZfDx8M_Q0",
+      "start": 81,
+      "title": "When the call to prayer should be made",
+      "keywords": "azaan adhan prayer namaz"
+    },
+    {
+      "videoId": "OrZfDx8M_Q0",
+      "start": 560,
+      "title": "Staying awake overnight to avoid missing Fajr",
+      "keywords": "qaza morning salah"
+    },
+    {
+      "videoId": "OrZfDx8M_Q0",
+      "start": 860,
+      "title": "Praying after head surgery when bathing or prostrating is difficult",
+      "keywords": "ghusl sajda namaz"
+    },
+    {
+      "videoId": "OrZfDx8M_Q0",
+      "start": 1330,
+      "title": "Joining a congregation while the imam is prostrating",
+      "keywords": "jamaat sajda rakat"
+    },
+    {
+      "videoId": "OrZfDx8M_Q0",
+      "start": 1704,
+      "title": "How the theory of evolution is discussed in Islam",
+      "keywords": "irtiqa science"
+    },
+    {
+      "videoId": "OrZfDx8M_Q0",
+      "start": 1833,
+      "title": "The promise of sustenance and the existence of hunger",
+      "keywords": "rizq bhook"
+    },
+    {
+      "videoId": "7GQV25lOHnM",
+      "start": 77,
+      "title": "Dealing with the desire for praise while doing good",
+      "keywords": "riya riyakari intention"
+    },
+    {
+      "videoId": "7GQV25lOHnM",
+      "start": 1291,
+      "title": "Advice to be patient when a husband is verbally abusive",
+      "keywords": "sabar marriage abuse"
+    },
+    {
+      "videoId": "7GQV25lOHnM",
+      "start": 1959,
+      "title": "Evidence for raising the hands when rising after tashahhud",
+      "keywords": "raf yadain prayer namaz"
+    },
+    {
+      "videoId": "7GQV25lOHnM",
+      "start": 2094,
+      "title": "Distinguishing major from minor sins",
+      "keywords": "kabira saghira"
+    },
+    {
+      "videoId": "7GQV25lOHnM",
+      "start": 2247,
+      "title": "Economic progress and the idea that the world is a prison for believers",
+      "keywords": "maashi duniya"
+    },
+    {
+      "videoId": "mM6iTSWID98",
+      "start": 84,
+      "title": "Wearing amulets and using protective Quran recitations",
+      "keywords": "taweez muawwizaat"
+    },
+    {
+      "videoId": "mM6iTSWID98",
+      "start": 689,
+      "title": "Scheduling Zuhr and Asr back to back while working",
+      "keywords": "jama soori combine prayer namaz"
+    },
+    {
+      "videoId": "mM6iTSWID98",
+      "start": 896,
+      "title": "Whether a marriage contract can take place over video",
+      "keywords": "nikah online video call"
+    },
+    {
+      "videoId": "mM6iTSWID98",
+      "start": 948,
+      "title": "Home mortgages that charge interest when cash is unavailable",
+      "keywords": "sood riba loan finance"
+    },
+    {
+      "videoId": "mM6iTSWID98",
+      "start": 983,
+      "title": "Car insurance required by law",
+      "keywords": "gaari insurance"
+    },
+    {
+      "videoId": "mSFPcf2bgYA",
+      "start": 86,
+      "title": "Interpreting dreams like those reported about the Companions",
+      "keywords": "sahaba khwab tabeer"
+    },
+    {
+      "videoId": "mSFPcf2bgYA",
+      "start": 417,
+      "title": "Using dreams to support a religious claim",
+      "keywords": "tahir qadri khwab"
+    },
+    {
+      "videoId": "mSFPcf2bgYA",
+      "start": 1048,
+      "title": "Ghamidi’s view of disputes among the Companions",
+      "keywords": "sahaba mushajarat"
+    },
+    {
+      "videoId": "mSFPcf2bgYA",
+      "start": 1619,
+      "title": "Looking for a reliable written source for a story about a washerman",
+      "keywords": "dhobi kitab"
+    },
+    {
+      "videoId": "mSFPcf2bgYA",
+      "start": 2513,
+      "title": "The conditions for declaring a Muslim an unbeliever",
+      "keywords": "takfir takfeer kufr"
+    },
+    {
+      "videoId": "tR_sW1T8080",
+      "start": 86,
+      "title": "Keeping leftover money from shopping on someone’s behalf",
+      "keywords": "sauda bache paise"
+    },
+    {
+      "videoId": "tR_sW1T8080",
+      "start": 1069,
+      "title": "Whether a twitching eye is an omen",
+      "keywords": "aankh pharakna superstition"
+    },
+    {
+      "videoId": "tR_sW1T8080",
+      "start": 2361,
+      "title": "When to raise the index finger in tashahhud",
+      "keywords": "ungli salah namaz"
+    },
+    {
+      "videoId": "tR_sW1T8080",
+      "start": 3174,
+      "title": "Whether a parent’s sins explain what happens to their children",
+      "keywords": "aulad mukafat amal punishment"
+    },
+    {
+      "videoId": "tR_sW1T8080",
+      "start": 3268,
+      "title": "The report that Adam invoked Muhammad as a means of intercession",
+      "keywords": "wasila waseela mustadrak hadith"
+    }
+  ],
+  "transcripts": [],
+  "reviews": []
+}

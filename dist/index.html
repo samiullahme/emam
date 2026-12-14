@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d171b">
+<meta name="description" content="Search timestamped public Q&A sessions with Engineer Muhammad Ali Mirza.">
+<title>EMAM Q&A Explorer</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="shell mast">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">◈</span> EMAM <span>Q&A Explorer</span></a>
+  <button id="open-import" class="outline" type="button">Import captions</button>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="eyebrow"><span class="light"></span> INDEPENDENT VIDEO INDEX</div>
+    <h1>From a question<br>to <em>the source.</em></h1>
+    <p>Explore Engineer Muhammad Ali Mirza’s Sunday Q&A sessions. Find the moment a question comes up, then check what the video and its references actually support.</p>
+    <form id="ask" novalidate>
+      <label class="sr" for="question">Ask about the Q&A sessions</label>
+      <input id="question" placeholder="What did he discuss about zakat?" maxlength="500" required>
+      <button id="submit" type="submit">Ask the archive</button>
+    </form>
+    <div class="suggests" aria-label="Example questions">
+      <button type="button" data-q="Giving zakat to a friend in debt">Zakat & debt</button>
+      <button type="button" data-q="What about combining Zuhr and Asr at work?">Combining prayers</button>
+      <button type="button" data-q="Does he discuss online nikah?">Online nikah</button>
+    </div>
+  </section>
+  <section class="strip" aria-label="Archive coverage">
+    <div><strong id="video-count">–</strong><span>source videos</span></div>
+    <div><strong id="chapter-count">–</strong><span>indexed chapters</span></div>
+    <div><strong id="caption-count">–</strong><span>videos with captions loaded</span></div>
+  </section>
+  <p class="coverage" id="coverage">Loading the pilot archive…</p>
+  <section id="results" class="results" aria-live="polite" aria-atomic="true" hidden></section>
+  <section aria-labelledby="video-title" class="library">
+    <div class="eyebrow">THE LIBRARY</div>
+    <h2 id="video-title">Sunday Q&A sessions</h2>
+    <div id="videos" class="grid"></div>
+  </section>
+</main>
+<footer class="shell">Independent project. Not affiliated with Engineer Muhammad Ali Mirza, his channel, or AskEMAM. Chapter titles are topic guides, not religious rulings.</footer>
+<dialog id="importer" aria-labelledby="import-title">
+  <div class="dialog-heading"><h2 id="import-title">Import captions</h2><button id="close-import" type="button" class="outline">Close</button></div>
+  <p>Use a timestamped SRT or WebVTT file you have permission to use. Files imported here stay in this browser’s memory and are cleared on refresh.</p>
+  <form id="caption-form">
+    <label for="video-select">Video</label><select id="video-select" required></select>
+    <label for="caption-file">Caption file (.srt or .vtt)</label><input id="caption-file" type="file" accept=".srt,.vtt" required>
+    <button type="submit">Load captions</button>
+    <p id="import-status" role="status"></p>
+  </form>
+</dialog>
+</body>
+</html>
