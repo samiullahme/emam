@@ -88,3 +88,27 @@ test('free-form duration question returns metadata with the full video link',()=
  assert.equal(a.type,'metadata'); assert.match(a.text,/1:53:33/);
  assert.equal(yt(a.hits[0].video.id,a.hits[0].start),'https://www.youtube.com/watch?v=LkH19xH87ZA');
 });
+
+test('references do not jump across chapter-only or unmatched topics',()=>{
+ const chapter=answer(data,'Who made God? Can I give zakat to a friend in debt? Which verse?');
+ assert.deepEqual(chapter.parts.map(x=>x.type),['reviewed','chapter','none']);
+ assert.match(chapter.parts[2].text,/doesn’t have a checked reference/);
+ const empty=answer(data,'Who made God? What do dinosaurs eat? Which verse?');
+ assert.equal(empty.parts[2].type,'none');
+ assert.match(empty.parts[2].text,/couldn’t identify a clip/);
+ const explicit=answer(data,'Who made God? Which verse about dinosaurs? Which hadith?');
+ assert.deepEqual(explicit.parts.map(x=>x.type),['reviewed','none','none']);
+});
+test('chapter matches retain context for video metadata',()=>{
+ const a=answer(data,'Can someone use zakat for a friend in debt, and when was that video published?');
+ assert.deepEqual(a.parts.map(x=>x.type),['chapter','metadata']);
+ assert.match(a.parts[1].text,/Nov 26, 2026.*1:53:33/);
+});
+test('consecutive reference questions stay on topic',()=>{
+ const a=answer(data,'Who created God? Which verse? Which hadith?');
+ assert.match(a.parts[1].text,/Quran 112:2–4/);
+ assert.match(a.parts[2].text,/Bukhari 3276/);
+ const b=answer(data,'Who created God? How long is that clip? Which verse?');
+ assert.equal(b.parts[1].type,'metadata');
+ assert.match(b.parts[2].text,/Quran 112:2–4/);
+});

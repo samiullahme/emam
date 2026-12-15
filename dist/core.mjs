@@ -135,13 +135,22 @@ export function answer(data,question) {
   const citation=followCitation.test(clause);
   const explicitTopic=citation?clause.match(/\b(?:about|on|for|regarding)\s+(.+)$/i)?.[1]:null;
   const topicEvidence=explicitTopic?singleAnswer(data,explicitTopic):previous;
-  const current=aboutVideo(data,clause,previous)||(citation?sourceAnswer(topicEvidence,clause):null)||singleAnswer(data,clause);
+  const metadata=aboutVideo(data,clause,previous);
+  const current=metadata||(citation
+   ? sourceAnswer(topicEvidence,clause)||{type:'none',text:'I couldn’t identify a clip to check for this reference.',hits:[]}
+   : singleAnswer(data,clause));
   if(current.type==='none'&&clauses.length>1&&!followCitation.test(clause))current.text='I couldn’t find enough evidence in the archive for this part.';
   const direct=['reviewed','excerpt','metadata'].includes(current.type);
   const evidence=(clauses.length>1&&direct?current.hits.slice(0,1):clauses.length>1?current.hits.slice(0,2):current.hits);
   for(const h of evidence)hits.set(h.video.id+':'+(h.start??'video'),h);
   parts.push({question:clause,text:current.text,type:current.type});
-  if(direct&&current.hits.length)previous=current;
+  // A new subject replaces the previous one even without a reviewed answer.
+  // Metadata for the same clip and consecutive citations keep the clip in view.
+  if(citation){
+   if(explicitTopic)previous=topicEvidence;
+  }else if(!metadata||current.hits[0]?.video.id!==previous?.hits[0]?.video.id){
+   previous=current;
+  }
  }
  if(parts.length===1)return {type:parts[0].type,text:parts[0].text,hits:[...hits.values()]};
  return {type:'custom',text:parts.map(p=>p.text).join(' '),parts,hits:[...hits.values()].slice(0,8)};
